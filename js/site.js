@@ -6,6 +6,9 @@
   const TON = mod === "kurumsal" ? KURUM : DAVET;
   const fontHazir = document.fonts ? document.fonts.ready : Promise.resolve();
 
+  // Süs çizimlerinde yarım kalan son sırayı atar
+  const tam = (n, t, o) => { const d = hesapla(n, t, o); if (t === "tiyatro") { const e = Math.max(...d.S.map(q => q.y)), ilk = d.S.filter(q => q.y === 0).length, son = d.S.filter(q => q.y === e); if (son.length < ilk) d.S = d.S.filter(q => q.y !== e); } return d; };
+
   /* Açılış: iki kapı */
   const esik = $("#esik-plan");
   if (esik) {
@@ -18,7 +21,7 @@
       zemin: (c, w, h) => { c.fillStyle = "#0b3f47"; c.fillRect(0, 0, bol, h); c.fillStyle = "#f1f5f2"; c.fillRect(bol, 0, w - bol, h); },
       hedef: (w, h) => {
         const N = innerWidth < 800 ? 60 : 120, nd = yon === "davet" ? N : yon === "kurumsal" ? 0 : N / 2, b = sinir(), bos = { S: [], M: [], sahne: null };
-        const kur = (n, t, k) => n ? yerlestir(hesapla(n, t, k.w / k.h), k, 34) : bos;
+        const kur = (n, t, k) => n ? yerlestir(tam(n, t, k.w / k.h), k, 34) : bos;
         const a = kur(nd, "yemekli", kutu(0, b, h)), z = kur(N - nd, "tiyatro", kutu(b, w - b, h));
         return { S: [...a.S, ...z.S], M: [...a.M, ...z.M], sahne: [a.sahne, z.sahne] };
       }
@@ -28,7 +31,7 @@
       if (y === yon || innerWidth < 800) return; yon = y; kapilar.dataset.yon = y; plan.kur();
       const b0 = bol, b1 = sinir(), t0 = performance.now(); cancelAnimationFrame(kayma);
       const f = z => { const t = Math.min(1, (z - t0) / 700), e = 1 - Math.pow(1 - t, 3); bol = b0 + (b1 - b0) * e; if (t < 1) kayma = requestAnimationFrame(f); };
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { bol = b1; plan.kur(true); } else kayma = requestAnimationFrame(f);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { bol = b1; plan.kur(true); } else { kayma = requestAnimationFrame(f); setTimeout(() => { if (yon === y) bol = b1; }, 900); }
     };
     $$(".kapi").forEach(k => { const y = k.dataset.kapi; k.addEventListener("pointerenter", e => e.pointerType === "mouse" && git(y)); k.addEventListener("focus", () => git(y)); });
     kapilar.addEventListener("pointerleave", () => git(""));
@@ -41,7 +44,7 @@
   const kah = $("#kahraman-plan");
   if (kah) {
     let tur = mod === "kurumsal" ? "yemekli" : "tiyatro";
-    const p = new Plan(kah, { renk: () => TON, hedef: (w, h) => { const k = { x: 4, y: 4, w: w - 8, h: h - 8 }; return yerlestir(hesapla(w < 420 ? (mod === "kurumsal" ? 56 : 60) : mod === "kurumsal" ? 128 : 120, tur, k.w / k.h), k, 40); } });
+    const p = new Plan(kah, { renk: () => TON, hedef: (w, h) => { const k = { x: 4, y: 4, w: w - 8, h: h - 8 }; return yerlestir(tam(w < 420 ? (mod === "kurumsal" ? 56 : 60) : mod === "kurumsal" ? 128 : 120, tur, k.w / k.h), k, 40); } });
     p.kur(true); setTimeout(() => { tur = mod === "kurumsal" ? "tiyatro" : "yemekli"; p.kur(); }, 650);
   }
 
