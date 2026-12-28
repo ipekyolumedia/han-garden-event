@@ -165,7 +165,7 @@
 
   /* Harita yalnızca istenince yüklenir */
   const h = $("#harita-ac");
-  if (h) h.addEventListener("click", () => { const f = document.createElement("iframe"); f.title = "Han Garden Event haritası"; f.src = "https://www.google.com/maps?q=Han+Garden+Event+39.8133543,32.7129808&z=15&hl=tr&output=embed"; f.referrerPolicy = "no-referrer-when-downgrade"; h.parentElement.replaceChildren(f); });
+  if (h) h.addEventListener("click", () => { const f = document.createElement("iframe"); f.title = "Han Garden Event haritası"; f.src = "https://www.google.com/maps?q=Han+Garden+Event+%C4%B0ncek+Ankara&z=15&hl=tr&output=embed"; f.referrerPolicy = "no-referrer-when-downgrade"; h.parentElement.replaceChildren(f); });
 
   /* Mobil sabit düğme, form görünürken çekilir */
   const sabit = $(".sabit"), tb = $("#teklif-bolum");
